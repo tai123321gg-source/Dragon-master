@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dragon World</title>
+<style>
+body{margin:0;background:linear-gradient(#64c9ff,#b8f5cf);font-family:Arial;text-align:center;color:#173c46}
+header{background:#167c91;color:white;padding:16px;font-size:25px;font-weight:bold}
+.stats{display:flex;justify-content:space-around;background:white;padding:12px;font-weight:bold}
+.island{padding:25px 10px;min-height:300px}
+.dragon{font-size:110px;margin:30px}
+button{background:#ffb52e;border:0;border-radius:12px;padding:13px 18px;margin:6px;font-size:16px;font-weight:bold}
+button:active{transform:scale(.95)}
+.panel{background:white;border-radius:18px;margin:12px;padding:15px}
+</style>
+</head>
+<body>
+<header>🐉 DRAGON WORLD 🐉</header>
+<div class="stats">
+<span>💰 <b id="gold">100</b></span>
+<span>🍎 <b id="food">20</b></span>
+<span>⭐ Cấp <b id="level">1</b></span>
+</div>
+<div class="island">
+<h2>🏝️ Đảo Rồng Của Bạn</h2>
+<div class="dragon" id="dragon">🐉</div>
+<h2 id="name">Rồng Lửa</h2>
+<p id="mood">Rồng đang vui vẻ!</p>
+</div>
+<div class="panel">
+<h3>🎮 Chăm sóc rồng</h3>
+<button onclick="feed()">🍎 Cho ăn</button>
+<button onclick="train()">⚔️ Huấn luyện</button>
+<button onclick="egg()">🥚 Mua trứng (50💰)</button>
+</div>
+<div class="panel">
+<h3>🏝️ Xây dựng</h3>
+<button onclick="build()">🏡 Xây nhà (100💰)</button>
+<p id="house">Chưa có nhà rồng</p>
+</div>
+<script>
+let gold=100,food=20,level=1,house=false;
+function update(){
+document.getElementById('gold').textContent=gold;
+document.getElementById('food').textContent=food;
+document.getElementById('level').textContent=level;
+}
+function feed(){
+if(food<5){alert("Không đủ thức ăn!");return}
+food-=5;level++; 
+document.getElementById('mood').textContent="Rồng rất vui và lớn thêm!";
+update();
+}
+function train(){
+if(gold<10){alert("Không đủ vàng!");return}
+gold-=10;level++;
+document.getElementById('mood').textContent="Rồng đã luyện tập chăm chỉ!";
+update();
+}
+function egg(){
+if(gold<50){alert("Không đủ vàng!");return}
+gold-=50;
+let dragons=["🐉","🐲","🔥🐉","🐉✨"];
+document.getElementById('dragon').textContent=dragons[Math.floor(Math.random()*dragons.length)];
+document.getElementById('name').textContent="Rồng mới";
+document.getElementById('mood').textContent="Chúc mừng! Bạn có rồng mới!";
+update();
+}
+function build(){
+if(house){alert("Bạn đã có nhà rồng!");return}
+if(gold<100){alert("Không đủ vàng!");return}
+gold-=100;house=true;
+document.getElementById('house').textContent="🏡 Nhà rồng đã được xây!";
+update();
+}
+update();
+</script>
+</body>
+  </html> 
